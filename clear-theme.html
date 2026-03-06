@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Clear Theme</title>
+</head>
+<body>
+    <h1>Theme Debugger</h1>
+    <p>Current theme in localStorage: <strong id="current"></strong></p>
+    <button onclick="clearTheme()">Clear Theme (Reset to Dark)</button>
+    <button onclick="setLight()">Force Light Theme</button>
+    <button onclick="setDark()">Force Dark Theme</button>
+
+    <script>
+        function showCurrent() {
+            document.getElementById('current').textContent = localStorage.getItem('theme') || 'none';
+        }
+
+        function clearTheme() {
+            localStorage.removeItem('theme');
+            alert('Theme cleared! Reload the app.');
+            showCurrent();
+        }
+
+        function setLight() {
+            localStorage.setItem('theme', 'light');
+            alert('Theme set to light! Reload the app.');
+            showCurrent();
+        }
+
+        function setDark() {
+            localStorage.setItem('theme', 'dark');
+            alert('Theme set to dark! Reload the app.');
+            showCurrent();
+        }
+
+        showCurrent();
+    </script>
+</body>
+</html>
